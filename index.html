@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <title>JIKAN | The Timeless Hangout</title>
+
+    <style>
+      :root {
+        --white: #fff;
+        --black: #050505;
+        --grey: #aaa;
+        --border: rgba(255, 255, 255, 0.3);
+        --font: Georgia, "Times New Roman", serif;
+        --jp-font: "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: var(--font);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        padding: 30px 14px;
+        background: #000;
+        color: var(--white);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .site-shell {
+        width: min(1100px, 100%);
+        min-height: 760px;
+        background: linear-gradient(
+          180deg,
+          #fff 0%,
+          #bdbdbd 7%,
+          #555 16%,
+          #171717 27%,
+          #050505 45%,
+          #000 100%
+        );
+        border: 1px solid #777;
+        overflow: hidden;
+        box-shadow: 0 0 35px rgba(255, 255, 255, 0.07);
+      }
+
+      /* WELCOME HEADER */
+
+      .masthead {
+        min-height: 230px;
+        padding: 45px 35px 35px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.38),
+            rgba(0, 0, 0, 0.83)
+          ),
+          url("https://i.ibb.co/Vc4Lc4XK/3-EFA16-BE-3-FFA-4-B3B-AE45-9-F01-E518-FD57.gif")
+            center 45% / cover no-repeat;
+        border-bottom: 1px solid #777;
+      }
+
+      .masthead::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 45%, #050505 100%);
+        pointer-events: none;
+      }
+
+      .credit {
+        position: absolute;
+        right: 25px;
+        top: 17px;
+        z-index: 2;
+        color: white;
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .brand-emblem {
+        width: 105px;
+        height: 105px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .brand-text {
+        flex: 1;
+      }
+
+      .eyebrow {
+        font-size: 25px;
+        letter-spacing: 2px;
+      }
+
+      .main-title {
+        font-size: clamp(48px, 8vw, 82px);
+        font-weight: normal;
+        line-height: 0.95;
+        letter-spacing: 5px;
+        text-shadow: 2px 3px 8px #000;
+      }
+
+      .brand-sub {
+        margin-top: 12px;
+        font-size: 13px;
+        letter-spacing: 5px;
+        text-shadow: 0 2px 5px #000;
+      }
+
+      /* NAVIGATION */
+
+      .nav-wrap {
+        padding: 0 4%;
+        background: #050505;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid white;
+        border-bottom: 1px solid white;
+      }
+
+      .nav button {
+        padding: 20px 5px;
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: clamp(12px, 2.5vw, 19px);
+        cursor: pointer;
+        transition: color 0.25s ease;
+      }
+
+      .nav button:hover,
+      .nav button.active {
+        color: #999;
+      }
+
+      .nav button.active {
+        text-decoration: underline;
+        text-underline-offset: 7px;
+      }
+
+      /* CONTENT */
+
+      .content-area {
+        padding: 32px 4% 0;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: block;
+        animation: fadeUp 0.4s ease-out both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* PAGE HEADING DESIGN */
+
+      .page-heading {
+        width: calc(100% + 6%);
+        min-height: 220px;
+        margin: 0 -3% 45px;
+        padding: 28px 15px 24px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        background: linear-gradient(
+          to bottom,
+          #999999 0%,
+          #666666 35%,
+          #3b3b3b 70%,
+          #222222 100%
+        );
+      }
+
+      .page-heading .jp-accent {
+        display: block;
+        color: #d0d0d0;
+        font-family: var(--jp-font);
+        font-size: 14px;
+        letter-spacing: 6px;
+        margin-bottom: 18px;
+      }
+
+      .heading-stripe {
+        width: min(215px, 65%);
+        height: 7px;
+        flex-shrink: 0;
+        background: repeating-linear-gradient(
+          105deg,
+          #fff 0px,
+          #fff 9px,
+          transparent 9px,
+          transparent 17px
+        );
+      }
+
+      .page-heading h2 {
+        color: #fff;
+        font-size: clamp(25px, 5vw, 38px);
+        font-weight: normal;
+        letter-spacing: 5px;
+        margin: 20px 0 10px;
+      }
+
+      .page-heading .heading-subtitle {
+        color: #d0d0d0;
+        font-size: 15px;
+        letter-spacing: 5px;
+        margin-bottom: 20px;
+      }
+
+      /* GENERAL TEXT */
+
+      .page-panel {
+        max-width: 900px;
+        margin: auto;
+        padding: 0 3% 30px;
+      }
+
+      .page-copy {
+        color: #e5e5e5;
+        font-size: 19px;
+        line-height: 1.7;
+      }
+
+      .page-copy p {
+        margin-bottom: 20px;
+      }
+
+      .page-copy strong {
+        color: white;
+      }
+
+      .ornament {
+        border: none;
+        border-top: 1px solid #777;
+        margin: 25px 0;
+      }
+
+      /* HOME PAGE */
+
+      .home-grid {
+        display: block;
+        max-width: 850px;
+        margin: 0 auto;
+      }
+
+      .details {
+        padding-bottom: 20px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .number {
+        flex: 0 0 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        background: white;
+        color: black;
+        font-size: 26px;
+      }
+
+      .section-heading h2 {
+        font-size: 31px;
+        font-weight: normal;
+      }
+
+      .subheading {
+        color: #aaa;
+        font-size: 15px;
+        font-style: italic;
+      }
+
+      .copy {
+        color: #e5e5e5;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      .copy p {
+        margin-bottom: 15px;
+      }
+
+      /* INFORMATION CARDS */
+
+      .info-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .info-card {
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .info-card h3 {
+        color: white;
+        font-size: 23px;
+        font-weight: normal;
+        margin-bottom: 12px;
+      }
+
+      .info-card p,
+      .info-card li {
+        color: #d5d5d5;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .info-card ul {
+        padding-left: 20px;
+      }
+
+      .info-card li {
+        margin-bottom: 7px;
+      }
+
+      /* RULES */
+
+      .guideline {
+        padding: 17px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .guideline h3 {
+        color: white;
+        font-size: 21px;
+        font-weight: normal;
+        margin-bottom: 8px;
+      }
+
+      .guideline p {
+        margin-bottom: 0;
+      }
+
+      /* HIERARCHY */
+
+      .hierarchy-group {
+        max-width: 720px;
+        margin: 0 auto 48px;
+      }
+
+      .hierarchy-group-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+        color: white;
+        font-size: clamp(19px, 4vw, 28px);
+        font-weight: normal;
+        margin-bottom: 12px;
+      }
+
+      .hierarchy-group-title::before,
+      .hierarchy-group-title::after {
+        content: "";
+        height: 2px;
+        flex: 1;
+        max-width: 65px;
+        background: white;
+      }
+
+      .hierarchy-box {
+        padding: 13px 15px;
+        border-top: 3px double white;
+        border-bottom: 3px double white;
+        border-left: 3px solid white;
+        border-right: 3px solid white;
+      }
+
+      .hierarchy-entry {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        font-size: clamp(15px, 2.5vw, 20px);
+        line-height: 1.4;
+      }
+
+      .hierarchy-name {
+        color: white;
+        font-weight: bold;
+      }
+
+      .hierarchy-name::before {
+        content: "▸ ";
+        font-weight: normal;
+      }
+
+      .hierarchy-jp {
+        display: block;
+        color: #999;
+        font-family: var(--jp-font);
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin-top: 4px;
+        font-weight: normal;
+      }
+
+      .hierarchy-role {
+        color: #c5c5c5;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .hierarchy-footer {
+        text-align: center;
+        color: #aaa;
+        font-size: 14px;
+        letter-spacing: 5px;
+        margin: 35px 0;
+      }
+
+      .hierarchy-footer .jp-accent {
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      /* BACK BUTTON */
+
+      .back-row {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0 5px;
+      }
+
+      .back-button {
+        padding: 12px 25px;
+        border: 1px solid white;
+        background: transparent;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .back-button:hover {
+        background: white;
+        color: black;
+      }
+
+      /* JOIN US */
+
+      #join .page-copy,
+      #join .info-card {
+        text-align: center;
+      }
+
+      #join .info-card ul {
+        display: inline-block;
+        text-align: left;
+        padding-left: 20px;
+      }
+
+      .discord-invite {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 35px auto 25px;
+      }
+
+      .discord-button {
+        display: inline-block;
+        padding: 15px 42px;
+        background: white;
+        color: black;
+        border: 1px solid white;
+        font-size: 16px;
+        letter-spacing: 4px;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .discord-button:hover {
+        background: transparent;
+        color: white;
+        letter-spacing: 6px;
+      }
+
+      /* FOOTER */
+
+      .footer {
+        margin: 25px 4% 0;
+        padding: 20px 0 25px;
+        border-top: 1px solid #777;
+        text-align: center;
+        color: white;
+        font-size: 13px;
+        letter-spacing: 4px;
+      }
+
+      .footer .jp {
+        display: block;
+        font-family: var(--jp-font);
+        color: #aaa;
+        font-size: 20px;
+        letter-spacing: 6px;
+        margin-bottom: 8px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 720px) {
+        body {
+          padding: 12px 8px;
+        }
+
+        .masthead {
+          min-height: 170px;
+          padding: 45px 18px 25px;
+        }
+
+        .brand-lockup {
+          gap: 13px;
+        }
+
+        .brand-emblem {
+          width: 68px;
+          height: 68px;
+        }
+
+        .credit {
+          right: 12px;
+          top: 10px;
+          font-size: 10px;
+        }
+
+        .eyebrow {
+          font-size: 18px;
+        }
+
+        .main-title {
+          font-size: 48px;
+        }
+
+        .brand-sub {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+
+        .nav button {
+          padding: 15px 3px;
+          font-size: 12px;
+        }
+
+        .content-area {
+          padding: 22px 4% 0;
+        }
+
+        .copy,
+        .page-copy {
+          font-size: 17px;
+        }
+
+        .info-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .hierarchy-group {
+          margin-bottom: 38px;
+        }
+
+        .hierarchy-box {
+          padding: 10px;
+        }
+
+        .hierarchy-entry {
+          grid-template-columns: 1fr;
+          gap: 3px;
+        }
+
+        .hierarchy-role {
+          text-align: left;
+          padding-left: 19px;
+          font-size: 15px;
+        }
+
+        .page-heading {
+          min-height: 190px;
+          padding: 25px 10px;
+          margin-bottom: 35px;
+        }
+
+        .page-heading .jp-accent {
+          font-size: 12px;
+          letter-spacing: 4px;
+        }
+
+        .page-heading h2 {
+          font-size: clamp(21px, 5vw, 29px);
+          letter-spacing: 3px;
+        }
+
+        .page-heading .heading-subtitle {
+          font-size: 11px;
+          letter-spacing: 3px;
+        }
+
+        .footer {
+          font-size: 10px;
+          letter-spacing: 2px;
+        }
+      }
+
+      @media (max-width: 370px) {
+        .nav button {
+          font-size: 10px;
+        }
+
+        .number {
+          flex-basis: 45px;
+          height: 45px;
+        }
+
+        .section-heading h2 {
+          font-size: 25px;
+        }
+
+        .discord-button {
+          padding: 13px 20px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="site-shell">
+      <!-- WELCOME HEADER -->
+
+      <header class="masthead">
+        <div class="credit">EST. JIKAN</div>
+
+        <div class="brand-lockup">
+          <img
+            src="https://i.ibb.co/jk5WvW3t/cached-Media.png"
+            class="brand-emblem"
+            alt="JIKAN Emblem"
+          />
+
+          <div class="brand-text">
+            <div class="eyebrow">WELCOME TO</div>
+            <h1 class="main-title">JIKAN</h1>
+            <div class="brand-sub">THE TIMELESS HANGOUT</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- NAVIGATION -->
+
+      <div class="nav-wrap">
+        <nav class="nav">
+          <button data-page="information">I. Information</button>
+          <button data-page="guidelines">II. Rules</button>
+          <button data-page="hierarchy">III. Hierarchy</button>
+          <button data-page="join">IV. Join Us</button>
+        </nav>
+      </div>
+
+      <section class="content-area">
+        <!-- HOME PAGE -->
+
+        <section class="page active" id="home">
+          <div class="home-grid">
+            <div class="details">
+              <div class="section-heading">
+                <div class="number">I</div>
+                <div>
+                  <h2>Information</h2>
+                  <div class="subheading">About / Community / Identity</div>
+                </div>
+              </div>
+
+              <div class="copy">
+                <p>
+                  Welcome to <strong>Jikan</strong>.
+                  <strong>「時間」 THE TIMELESS RETREAT.</strong>
+                </p>
+
+                <p>
+                  We are a community built around playing games with friends,
+                  having fun, and sticking to the games we love.
+                </p>
+
+                <p>
+                  Whether we are grinding the same regular games every day or
+                  exploring something new, this is the place to unwind and enjoy
+                  time well spent.
+                </p>
+              </div>
+
+              <div class="section-heading">
+                <div class="number">II</div>
+                <div>
+                  <h2>Our Community</h2>
+                  <div class="subheading">A place to settle in</div>
+                </div>
+              </div>
+
+              <div class="copy">
+                <p>
+                  Mainly Asia-based, but members from around the world are
+                  welcome.
+                </p>
+
+                <p>
+                  We use English in all chats and voice channels, and maintain a
+                  relaxed, pressure-free environment.
+                </p>
+              </div>
+
+              <div class="section-heading">
+                <div class="number">III</div>
+                <div>
+                  <h2>Explore Jikan</h2>
+                  <div class="subheading">Find your place here</div>
+                </div>
+              </div>
+
+              <div class="copy">
+                <p>
+                  Explore our rules, staff hierarchy, and community information
+                  using the navigation above.
+                </p>
+
+                <p>New here? We would be delighted to have you join us.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INFORMATION PAGE -->
+
+        <section class="page" id="information">
+          <div class="page-panel">
+            <div class="page-heading">
+              <span class="jp-accent">〔 時間 〕</span>
+              <div class="heading-stripe"></div>
+              <h2>J I K A N &nbsp; I N F O R M A T I O N</h2>
+              <div class="heading-subtitle">THE TIMELESS RETREAT</div>
+              <div class="heading-stripe"></div>
+            </div>
+
+            <div class="page-copy">
+              <p>
+                Welcome to <strong>Jikan</strong>. We are a community built
+                around playing games with friends, having fun, and sticking to
+                the games we love.
+              </p>
+
+              <p>
+                Whether we are grinding the same regular games every day or
+                exploring something new, this is the place to unwind and enjoy
+                time well spent.
+              </p>
+
+              <hr class="ornament" />
+
+              <div class="info-columns">
+                <article class="info-card">
+                  <h3>Multi-Game & Guilds</h3>
+
+                  <p>
+                    This server is designed for
+                    <strong
+                      >multiple games that feature guilds and clans.</strong
+                    >
+                  </p>
+
+                  <p>
+                    You don't have to switch games alone—we create dedicated
+                    spaces for different guilds so we can organize, chat, and
+                    play together.
+                  </p>
+                </article>
+
+                <article class="info-card">
+                  <h3>Who We Are</h3>
+
+                  <ul>
+                    <li>
+                      Mainly Asia-based, but worldwide members are welcome.
+                    </li>
+                    <li>
+                      English-speaking only in all chats and voice channels.
+                    </li>
+                    <li>A chill environment with zero pressure.</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+
+            <div class="back-row">
+              <button class="back-button" data-back>Back to Main Page</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RULES PAGE -->
+
+        <section class="page" id="guidelines">
+          <div class="page-panel">
+            <div class="page-heading">
+              <span class="jp-accent">〔 時間 〕</span>
+              <div class="heading-stripe"></div>
+              <h2>J I K A N &nbsp; R U L E S</h2>
+              <div class="heading-subtitle">THE TIMELESS RETREAT</div>
+              <div class="heading-stripe"></div>
+            </div>
+
+            <div class="page-copy">
+              <div class="guideline">
+                <h3>〔 01 〕 MUTUAL RESPECT</h3>
+                <p>
+                  <strong>Treat everyone with basic respect.</strong>
+                  Harassment, bullying, and toxic behavior will not be
+                  tolerated.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 02 〕 ZERO HATE SPEECH</h3>
+                <p>
+                  <strong
+                    >Absolutely no racism, sexism, homophobia, transphobia, or
+                    any form of discrimination.</strong
+                  >
+                  Slurs are an instant ban.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 03 〕 ENGLISH ONLY</h3>
+                <p>
+                  <strong
+                    >Keep all public chats and voice channels in
+                    English.</strong
+                  >
+                  This ensures everyone can participate and staff can moderate
+                  effectively.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 04 〕 NO DRAMA OR TOXICITY</h3>
+                <p>
+                  <strong>Keep the vibe chill.</strong>
+                  Do not start arguments, instigate drama, or bring outside
+                  conflicts into the server.
+                </p>
+              </div>
+
+              <hr class="ornament" />
+
+              <div class="guideline">
+                <h3>〔 05 〕 NO LOOPHOLES</h3>
+                <p>
+                  <strong
+                    >Do not try to find technical loopholes in these rules or
+                    evade punishments.</strong
+                  >
+                  Using alternate accounts to bypass a mute or ban is an instant
+                  permanent ban. Staff have the final say.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 06 〕 KEEP IT APPROPRIATE</h3>
+                <p>
+                  <strong>No NSFW content, gore, or illegal material.</strong>
+                  Keep the community safe and welcoming for everyone.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 07 〕 NO SPAM OR SELF-PROMO</h3>
+                <p>
+                  <strong
+                    >Do not spam messages, ping excessively, or mass-DM
+                    members.</strong
+                  >
+                  Do not advertise other servers or personal content without
+                  staff permission.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 08 〕 RESPECT PRIVACY</h3>
+                <p>
+                  <strong
+                    >Do not share anyone's personal information
+                    (doxxing).</strong
+                  >
+                  This includes real names, addresses, or social media, without
+                  their explicit consent.
+                </p>
+              </div>
+
+              <hr class="ornament" />
+
+              <div class="guideline">
+                <h3>〔 09 〕 LISTEN TO STAFF</h3>
+                <p>
+                  <strong>Moderators and Admins have the final say.</strong>
+                  If you have an issue or a report, DM a staff member privately
+                  instead of arguing in public chat.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 10 〕 USE THE RIGHT CHANNELS</h3>
+                <p>
+                  <strong
+                    >Keep conversations and media in their designated
+                    channels.</strong
+                  >
+                  Read channel descriptions before posting.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 11 〕 NO IMPERSONATION</h3>
+                <p>
+                  <strong
+                    >Do not impersonate staff members, other players, or public
+                    figures.</strong
+                  >
+                  Do not use profile pictures or names intended to deceive
+                  others.
+                </p>
+              </div>
+
+              <div class="guideline">
+                <h3>〔 12 〕 HAVE FUN & RELAX</h3>
+                <p>
+                  <strong>This is a chill hangout.</strong>
+                  Take your time, enjoy the moment, and help us keep Jikan a
+                  peaceful place to be.
+                </p>
+              </div>
+
+              <hr class="ornament" />
+
+              <div class="hierarchy-footer">
+                <span class="jp-accent">「 時間 」</span>
+                SLOW DOWN. STAY AWHILE.
+              </div>
+            </div>
+
+            <div class="back-row">
+              <button class="back-button" data-back>Back to Main Page</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HIERARCHY PAGE -->
+
+        <section class="page" id="hierarchy">
+          <div class="page-panel">
+            <div class="page-heading">
+              <span class="jp-accent">〔 時間 〕</span>
+              <div class="heading-stripe"></div>
+              <h2>J I K A N &nbsp; H I E R A R C H Y</h2>
+              <div class="heading-subtitle">THE ORDER OF JIKAN</div>
+              <div class="heading-stripe"></div>
+            </div>
+
+            <div class="hierarchy-group">
+              <h3 class="hierarchy-group-title">LEADERSHIP</h3>
+
+              <div class="hierarchy-box">
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Tōban (Leader)!
+                    <span class="hierarchy-jp">当番</span>
+                  </span>
+                  <span class="hierarchy-role">— Leader</span>
+                </div>
+
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Taichō (隊長)!
+                    <span class="hierarchy-jp">隊長</span>
+                  </span>
+                  <span class="hierarchy-role">— Second in Command</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hierarchy-group">
+              <h3 class="hierarchy-group-title">ADMINISTRATION</h3>
+
+              <div class="hierarchy-box">
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Kanbu (幹部)!
+                    <span class="hierarchy-jp">幹部</span>
+                  </span>
+                  <span class="hierarchy-role">— Head Admin</span>
+                </div>
+
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Iin (委員)!
+                    <span class="hierarchy-jp">委員</span>
+                  </span>
+                  <span class="hierarchy-role">— Admin</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hierarchy-group">
+              <h3 class="hierarchy-group-title">MODERATION</h3>
+
+              <div class="hierarchy-box">
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Kanshi-yaku (監視役)!
+                    <span class="hierarchy-jp">監視役</span>
+                  </span>
+                  <span class="hierarchy-role">— Moderator</span>
+                </div>
+
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Mecha-Pashiri (パシリ)!
+                    <span class="hierarchy-jp">パシリ</span>
+                  </span>
+                  <span class="hierarchy-role">— Server Bots</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hierarchy-group">
+              <h3 class="hierarchy-group-title">MEMBERS</h3>
+
+              <div class="hierarchy-box">
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Shinmai (新米)!
+                    <span class="hierarchy-jp">新米</span>
+                  </span>
+                  <span class="hierarchy-role">— Normal Member</span>
+                </div>
+
+                <div class="hierarchy-entry">
+                  <span class="hierarchy-name">
+                    Dōmei (同盟)!
+                    <span class="hierarchy-jp">同盟</span>
+                  </span>
+                  <span class="hierarchy-role">— Allies</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hierarchy-footer">
+              <span class="jp-accent">「 時間 」</span>
+              SLOW DOWN. STAY AWHILE.
+            </div>
+
+            <div class="back-row">
+              <button class="back-button" data-back>Back to Main Page</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- JOIN US PAGE -->
+
+        <section class="page" id="join">
+          <div class="page-panel">
+            <div class="page-heading">
+              <span class="jp-accent">〔 時間 〕</span>
+              <div class="heading-stripe"></div>
+              <h2>JOIN US</h2>
+              <div class="heading-subtitle">THE TIMELESS RETREAT</div>
+              <div class="heading-stripe"></div>
+            </div>
+
+            <div class="page-copy">
+              <div class="info-columns">
+                <article class="info-card">
+                  <h3>What We Offer</h3>
+                  <ul>
+                    <li>Chill hangouts and active VCs</li>
+                    <li>Asia-focused events and active chats</li>
+                    <li>Music nights and community game sessions</li>
+                    <li>Teaching new players the ropes</li>
+                  </ul>
+                </article>
+
+                <article class="info-card">
+                  <h3>Our Vibe</h3>
+                  <ul>
+                    <li>A cozy, good-energy community</li>
+                    <li>Zero pressure, zero rush</li>
+                    <li>
+                      Not competitive — here for fun, not to climb the
+                      leaderboards
+                    </li>
+                    <li>Just good company and time well spent</li>
+                  </ul>
+                </article>
+
+                <article class="info-card">
+                  <h3>Region & Language</h3>
+                  <ul>
+                    <li>Mainly Asia-based — worldwide members welcome</li>
+                    <li>English-speaking only in all chats and VCs</li>
+                  </ul>
+                </article>
+
+                <article class="info-card">
+                  <h3>Looking For</h3>
+                  <ul>
+                    <li>Friendly new faces to join the crew</li>
+                    <li>New players</li>
+                    <li>People who just want to hang out and chill</li>
+                  </ul>
+                </article>
+              </div>
+
+              <hr class="ornament" />
+
+              <p>Once joined, please make a ticket and message a higher-up.</p>
+
+              <p>「 SLOW DOWN. STAY AWHILE. 」</p>
+
+              <p style="margin-top: 30px">
+                New here? We're always happy to meet you.
+              </p>
+
+              <div class="discord-invite">
+                <a
+                  href="https://discord.gg/9qU6hRfnR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="discord-button"
+                >
+                  ENTER JIKAN
+                </a>
+              </div>
+
+              <p class="jp-accent">時間 ・ THE TIMELESS HANGOUT</p>
+            </div>
+
+            <div class="back-row">
+              <button class="back-button" data-back>Back to Main Page</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer class="footer">
+        <span class="jp">「 時間 」</span>
+        J I K A N &nbsp; — &nbsp; THE TIMELESS HANGOUT
+      </footer>
+    </main>
+
+    <script>
+      const navButtons = document.querySelectorAll(".nav button");
+      const pages = document.querySelectorAll(".page");
+
+      function showPage(name) {
+        pages.forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        navButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.page === name);
+        });
+
+        const selectedPage = document.getElementById(name);
+
+        if (selectedPage) {
+          void selectedPage.offsetWidth;
+          selectedPage.classList.add("active");
+        }
+
+        document.querySelector(".content-area").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          showPage(button.dataset.page);
+        });
+      });
+
+      document.querySelectorAll("[data-back]").forEach((button) => {
+        button.addEventListener("click", () => {
+          showPage("home");
+        });
+      });
+
+      showPage("home");
+    </script>
+  </body>
+</html>

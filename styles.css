@@ -1,0 +1,448 @@
+/* ================================
+   JIKAN — STYLESHEET
+================================ */
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #e8e8e8, #a5a5a5, #252525);
+  color: #222;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+
+.site-shell {
+  width: min(1100px, 92%);
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(245, 245, 245, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+/* HEADER */
+
+
+.masthead {
+  text-align: center;
+  padding: 15px 0 25px;
+}
+
+
+.masthead img {
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 100%;
+}
+
+
+.masthead .emblem {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+
+.masthead .banner {
+  width: min(650px, 100%);
+  max-height: 180px;
+  object-fit: cover;
+}
+
+
+.masthead h1 {
+  margin-top: 15px;
+  font-size: clamp(25px, 5vw, 42px);
+  letter-spacing: 9px;
+  font-weight: normal;
+}
+
+
+.masthead p {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #555;
+}
+
+
+/* NAVIGATION */
+
+
+.nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 0;
+  border-top: 1px solid #999;
+  border-bottom: 1px solid #999;
+}
+
+
+.nav button {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 10px 17px;
+  color: #333;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+
+.nav button:hover,
+.nav button.active {
+  border-color: #555;
+  background: #292929;
+  color: #fff;
+}
+
+
+/* PAGE LAYOUT */
+
+
+.content-area {
+  min-height: 450px;
+  padding: 45px 20px;
+}
+
+
+.page {
+  display: none;
+  animation: fadeUp 0.55s ease both;
+}
+
+
+.page.active {
+  display: block;
+}
+
+
+@keyframes fadeUp {
+  from {
+      opacity: 0;
+      transform: translateY(18px);
+  }
+
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+
+/* PAGE HEADINGS */
+
+
+.page-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+
+.jp-accent {
+  display: block;
+  margin-bottom: 13px;
+  color: #555;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+
+.heading-stripe {
+  width: 100%;
+  height: 8px;
+  margin: 15px auto;
+  background: repeating-linear-gradient(
+      135deg,
+      #333 0,
+      #333 2px,
+      transparent 2px,
+      transparent 7px
+  );
+  opacity: 0.75;
+}
+
+
+.page-heading h2 {
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: normal;
+  letter-spacing: 7px;
+  line-height: 1.5;
+  color: #222;
+}
+
+
+.heading-subtitle {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #666;
+}
+
+
+/* GENERAL CONTENT */
+
+
+.section-title {
+  margin: 30px 0 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #999;
+  font-size: 17px;
+  font-weight: normal;
+  letter-spacing: 4px;
+}
+
+
+.content-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #444;
+  text-align: justify;
+}
+
+
+.center-text {
+  text-align: center;
+}
+
+
+.decorative-quote {
+  margin: 35px 0 15px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #555;
+}
+
+
+/* RULES */
+
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+
+.rule {
+  display: flex;
+  gap: 18px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #ccc;
+}
+
+
+.rule-number {
+  min-width: 35px;
+  color: #777;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+
+.rule-content h3 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+
+.rule-content p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #555;
+}
+
+
+/* HIERARCHY */
+
+
+.hierarchy-group {
+  margin: 25px 0;
+}
+
+
+.hierarchy-group h3 {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #aaa;
+  font-size: 14px;
+  letter-spacing: 4px;
+  font-weight: normal;
+}
+
+
+.hierarchy-role {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 5px;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+
+.hierarchy-role span:last-child {
+  color: #777;
+  text-align: right;
+}
+
+
+/* JOIN US */
+
+
+.join-content {
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.join-section {
+  margin: 35px 0;
+}
+
+
+.join-section h3 {
+  margin-bottom: 15px;
+  font-size: 15px;
+  letter-spacing: 4px;
+  font-weight: normal;
+}
+
+
+.join-section p {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #555;
+}
+
+
+.join-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 30px;
+  background: #292929;
+  border: 1px solid #292929;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 3px;
+  transition: 0.25s ease;
+}
+
+
+.join-button:hover {
+  background: transparent;
+  color: #292929;
+}
+
+
+/* BACK BUTTON */
+
+
+.back-button {
+  display: block;
+  margin: 35px auto 0;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid #777;
+  color: #333;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+
+.back-button:hover {
+  background: #292929;
+  color: #fff;
+}
+
+
+/* FOOTER */
+
+
+footer {
+  padding: 20px 0 5px;
+  border-top: 1px solid #999;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #666;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+
+@media (max-width: 600px) {
+  .site-shell {
+      width: 95%;
+      margin: 15px auto;
+      padding: 18px;
+  }
+
+
+  .content-area {
+      padding: 35px 5px;
+  }
+
+
+  .nav {
+      gap: 5px;
+  }
+
+
+  .nav button {
+      padding: 9px 10px;
+      font-size: 10px;
+      letter-spacing: 1px;
+  }
+
+
+  .page-heading h2 {
+      letter-spacing: 3px;
+  }
+
+
+  .heading-subtitle {
+      letter-spacing: 3px;
+  }
+
+
+  .rule {
+      gap: 10px;
+  }
+
+
+  .hierarchy-role {
+      font-size: 12px;
+  }
+}
+
+
+
+
